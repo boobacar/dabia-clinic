@@ -1422,6 +1422,61 @@ const buildCompetencePage = (comp, pays) => {
   const v = { ...paysVars(pays), titre: comp.titre, duree: comp.duree };
   const path = `/soins/${comp.slug}-${pays.slug}`;
   const titre = `${comp.titre} à Dakar pour les patients ${v.genPaysName}`;
+  // Sénégal = marché local : le gabarit « tourisme dentaire » (voyage, séjour,
+  // retour au pays) n'a aucun sens pour un patient qui habite déjà Dakar.
+  if (pays.slug === "senegal") {
+    const titreLocal = `${comp.titre} à Dakar`;
+    return {
+      path,
+      family: "competence",
+      pays,
+      comp,
+      title: `${comp.titre} à Dakar : déroulement, devis et RDV | DABIA`,
+      description: descOf(
+        titreLocal,
+        ` : bilan, devis détaillé avant les soins et rendez-vous rapide à la Clinique DABIA, Liberté 6 (Sicap Foire).`,
+        ` : devis détaillé avant les soins et RDV rapide à la Clinique DABIA (Liberté 6).`
+      ),
+      h1: `${comp.titre} à Dakar (Liberté 6)`,
+      intro: fill(
+        `${titreLocal} : la Clinique Dentaire DABIA, à Sicap Foire (Liberté 6), reçoit les patients de Dakar et des régions. Examen, explication claire des options de traitement, devis détaillé remis avant les soins et rendez-vous rapide.`,
+        v
+      ),
+      quickAnswer: fill(
+        `${titreLocal} : la Clinique Dentaire DABIA (Liberté 6, Sicap Foire) prend en charge ce soin après examen, avec un devis détaillé remis avant le traitement.${/\bséjour\b/i.test(String(comp.duree)) ? "" : ` Durée indicative : ${comp.duree}.`} Contact par téléphone ou WhatsApp.`,
+        v
+      ),
+      pointsForts: comp.pointsForts,
+      deroule: comp.deroule,
+      faq: [
+        // Les questions « séjour / voyage » du soin ne concernent pas un patient
+        // qui habite déjà Dakar.
+        ...comp.faqSoin.filter(
+          (f) => !/séjour|voyage|patients? de passage/i.test(`${f.q} ${f.a}`)
+        ),
+        {
+          q: `Comment se déroule la première visite ?`,
+          a: "Un examen complet, avec radiographie 3D si le diagnostic le nécessite, puis une explication claire des options de traitement et un devis détaillé remis avant de commencer les soins.",
+        },
+        {
+          q: `Venez-vous de l'intérieur du pays ?`,
+          a: fill(
+            `{volInfo} La clinique se trouve à Sicap Foire, sur les 2 voies de Liberté 6.`,
+            v
+          ),
+        },
+        {
+          q: `Quels moyens de paiement sont acceptés ?`,
+          a: "Les paiements s'effectuent en FCFA : espèces, carte bancaire, virement et mobile money (Orange Money, Wave, MTN MoMo).",
+        },
+      ],
+      relatedArticle: {
+        slug: "guide-tarifs-dentiste-dakar-2025",
+        path: "/blog/guide-tarifs-dentiste-dakar-2025",
+        titre: "Guide des tarifs dentaires à Dakar",
+      },
+    };
+  }
   return {
     path,
     family: "competence",
@@ -1483,6 +1538,60 @@ const buildFilierePage = (fil, pays) => {
   const v = { ...paysVars(pays), titre: fil.titre, duree: fil.duree };
   const path = `/parcours/${fil.slug}-${pays.slug}`;
   const titre = `${fil.titre} à Dakar pour les patients ${v.genPaysName}`;
+  // Sénégal = marché local : pas de « séjour », pas de « retour au pays ».
+  if (pays.slug === "senegal") {
+    const titreLocal = `${fil.titre} à Dakar`;
+    return {
+      path,
+      family: "filiere",
+      pays,
+      fil,
+      title: `${fil.titre} à Dakar : parcours, devis et RDV | DABIA`,
+      description: descOf(
+        titreLocal,
+        ` : parcours organisé, devis détaillé et rendez-vous rapide à la Clinique DABIA, Liberté 6 (Sicap Foire).`,
+        ` : parcours organisé et devis détaillé à la Clinique DABIA (Liberté 6).`
+      ),
+      h1: `${fil.titre} à Dakar (Liberté 6)`,
+      intro: fill(
+        `${titreLocal} : la Clinique Dentaire DABIA, à Sicap Foire (Liberté 6), organise ce parcours pour les patients de Dakar et des régions — bilan, options expliquées, devis détaillé et soins planifiés avec vous.`,
+        v
+      ),
+      quickAnswer: fill(
+        `${titreLocal} : la Clinique DABIA structure le parcours (bilan, soins, suivi) avec un devis détaillé remis après examen. Durée indicative : {duree}. Contact par téléphone ou WhatsApp.`,
+        v
+      ),
+      pointsForts: fil.pointsForts,
+      deroule: fil.deroule,
+      faq: [
+        ...fil.faqSoin,
+        {
+          q: `Comment se déroule la prise en charge ?`,
+          a: "Prise de rendez-vous par téléphone ou WhatsApp, bilan à la clinique, puis devis détaillé et planning de soins validés avec vous avant de commencer.",
+        },
+        {
+          q: `Combien de temps prévoir ?`,
+          a: fill(
+            `Comptez {duree}. Le planning est ajusté selon votre disponibilité et l'ordre des soins.`,
+            v
+          ),
+        },
+        {
+          q: `Où se déroulent les séances ?`,
+          a: "À la Clinique Dentaire DABIA, Sicap Foire, sur les 2 voies de Liberté 6 (Dakar).",
+        },
+        {
+          q: `Quels moyens de paiement sont acceptés ?`,
+          a: "Les paiements s'effectuent en FCFA : espèces, carte bancaire, virement et mobile money (Orange Money, Wave, MTN MoMo).",
+        },
+      ],
+      relatedArticle: {
+        slug: "guide-tarifs-dentiste-dakar-2025",
+        path: "/blog/guide-tarifs-dentiste-dakar-2025",
+        titre: "Guide des tarifs dentaires à Dakar",
+      },
+    };
+  }
   return {
     path,
     family: "filiere",
@@ -1544,6 +1653,49 @@ const buildCountryHub = (pays) => {
   const v = paysVars(pays);
   const path = `/pays/${pays.slug}`;
   const titre = `Soins dentaires à Dakar pour les patients ${v.genPaysName}`;
+  // Sénégal = marché local : le hub ne parle pas de voyage ni de retour au pays.
+  if (pays.slug === "senegal") {
+    return {
+      path,
+      family: "pays",
+      pays,
+      title: `Soins dentaires à Dakar : implants, prothèses et orthodontie | DABIA`,
+      description:
+        "Clinique dentaire à Dakar (Sicap Foire, Liberté 6) : implants, prothèses, orthodontie, esthétique et urgences. Devis détaillé avant les soins, rendez-vous rapide.",
+      h1: `Soins dentaires à Dakar pour les patients du Sénégal`,
+      intro: fill(
+        `Implants, prothèses, orthodontie, esthétique, urgences et soins pour enfants : la Clinique Dentaire DABIA, à Sicap Foire (Liberté 6), reçoit les patients de Dakar et des régions avec un devis détaillé remis avant chaque traitement. ${pays.hubExtra}`,
+        v
+      ),
+      quickAnswer: fill(
+        `La Clinique Dentaire DABIA à Dakar (Sicap Foire, Liberté 6) prend en charge tous les soins dentaires : implants, prothèses, orthodontie, esthétique, urgences et pédodontie. Devis détaillé avant les soins et rendez-vous rapide par téléphone ou WhatsApp.`,
+        v
+      ),
+      faq: [
+        {
+          q: `Où se trouve la clinique à Dakar ?`,
+          a: "À Sicap Foire, sur les 2 voies de Liberté 6 : accès rapide depuis le Plateau, les Almadies, la VDN, Pikine, Guédiawaye et Rufisque.",
+        },
+        {
+          q: `Peut-on obtenir un devis avant de venir ?`,
+          a: "Oui : décrivez vos besoins par téléphone ou WhatsApp. La clinique vous indique les examens nécessaires et remet un devis détaillé après examen.",
+        },
+        {
+          q: `Quels soins sont disponibles à la Clinique DABIA ?`,
+          a: "Tous les soins dentaires : bilan, détartrage, caries, couronnes, implants, All-on-4, orthodontie, facettes, blanchiment, prothèses, urgences, pédodontie et prise en charge des patients anxieux (sédation).",
+        },
+        {
+          q: `Quels moyens de paiement sont acceptés ?`,
+          a: "Espèces, carte bancaire, virement et mobile money (Orange Money, Wave, MTN MoMo). Le devis est établi en FCFA.",
+        },
+      ],
+      relatedArticle: {
+        slug: "guide-tarifs-dentiste-dakar-2025",
+        path: "/blog/guide-tarifs-dentiste-dakar-2025",
+        titre: "Guide des tarifs dentaires à Dakar",
+      },
+    };
+  }
   return {
     path,
     family: "pays",
