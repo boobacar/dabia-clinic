@@ -1617,6 +1617,7 @@ export const POSTS = [
   {
     slug: "dentiste-mermoz-prix-consultation-soins-2026",
     title: "Dentiste à Mermoz (Dakar) : prix consultation, soins prioritaires et RDV rapide",
+    seoTitle: "Dentiste à Mermoz (Dakar) : prix consultation et RDV rapide",
     description:
       "Vous cherchez un dentiste à Mermoz ? Voici les soins les plus fréquents, les prix indicatifs à Dakar et la meilleure façon d’obtenir un RDV rapidement.",
     date: "2026-02-27",
@@ -2013,7 +2014,7 @@ export const POSTS = [
   {
     slug: "prothese-dentaire-fixe-prix-senegal-amovible",
     title: "Prothèse Dentaire Fixe vs Amovible au Sénégal : Prix et Solutions",
-    seoTitle: "Prothèse dentaire à Dakar : prix du bridge et du dentier | DABIA",
+    seoTitle: "Prothèse dentaire fixe ou amovible : prix au Sénégal | DABIA",
     description:
       "Bridge, couronne ou dentier : prix au Sénégal, avantages et inconvénients pour remplacer vos dents manquantes, et déroulement du devis chez DABIA.",
     date: "2026-01-30",
@@ -2599,6 +2600,7 @@ export const POSTS = [
     slug: "blanchiment-maison-risques-dents-senegal",
     title:
       "Bicarbonate, citron, charbon végétal : les dangers du blanchiment maison",
+    seoTitle: "Bicarbonate, citron, charbon : dangers pour les dents | DABIA",
     description:
       "Bicarbonate de soude et citron, charbon végétal, poudre de brique : ce que ces recettes font vraiment à l'émail et comment éclaircir sans abîmer vos dents.",
     date: "2025-10-08",
@@ -2649,6 +2651,7 @@ export const POSTS = [
     slug: "dentiste-enfants-senegal-premiere-visite-prevention",
     title:
       "Dentiste pour enfants au Sénégal : première visite, caries, prévention et conseils pour les parents",
+    seoTitle: "Dentiste pour enfants à Dakar : première visite et prévention",
     description:
       "À quel âge consulter, comment se déroule une première visite dentaire pour enfant à Dakar et comment prévenir les caries au quotidien.",
     date: "2025-09-20",
@@ -2957,6 +2960,7 @@ export const POSTS = [
     slug: "detartrage-profondeur-gingivite-saignement-conseils",
     title:
       "Saignement des gencives : simple gingivite ou besoin d’un détartrage en profondeur ?",
+    seoTitle: "Détartrage en profondeur : gencives qui saignent, quand le faire",
     description:
       "Signes d’alerte, différence entre détartrage simple et surfaçage radiculaire, habitudes d’hygiène qui changent tout.",
     date: "2025-08-06",
@@ -3355,6 +3359,7 @@ export const POSTS = [
     slug: "assurance-dentaire-mutuelle-ipm-senegal",
     title:
       "Assurance dentaire au Sénégal : mutuelle, IPM et prise en charge chez le dentiste",
+    seoTitle: "Assurance dentaire au Sénégal : prix, mutuelle et IPM | DABIA",
     description:
       "Comment fonctionnent les mutuelles, IPM et assurances santé pour les soins dentaires au Sénégal, et comment préparer sa visite à la Clinique DABIA.",
     date: "2025-06-01",
