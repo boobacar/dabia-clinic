@@ -1617,7 +1617,7 @@ export const POSTS = [
   {
     slug: "dentiste-mermoz-prix-consultation-soins-2026",
     title: "Dentiste à Mermoz (Dakar) : prix consultation, soins prioritaires et RDV rapide",
-    seoTitle: "Dentiste à Mermoz (Dakar) : prix consultation et RDV rapide",
+    seoTitle: "Dentiste à Mermoz (Dakar) : prix et RDV rapide | DABIA",
     description:
       "Vous cherchez un dentiste à Mermoz ? Voici les soins les plus fréquents, les prix indicatifs à Dakar et la meilleure façon d’obtenir un RDV rapidement.",
     date: "2026-02-27",
@@ -2651,7 +2651,7 @@ export const POSTS = [
     slug: "dentiste-enfants-senegal-premiere-visite-prevention",
     title:
       "Dentiste pour enfants au Sénégal : première visite, caries, prévention et conseils pour les parents",
-    seoTitle: "Dentiste pour enfants à Dakar : première visite et prévention",
+    seoTitle: "Dentiste pour enfants à Dakar : première visite | DABIA",
     description:
       "À quel âge consulter, comment se déroule une première visite dentaire pour enfant à Dakar et comment prévenir les caries au quotidien.",
     date: "2025-09-20",
@@ -2960,7 +2960,7 @@ export const POSTS = [
     slug: "detartrage-profondeur-gingivite-saignement-conseils",
     title:
       "Saignement des gencives : simple gingivite ou besoin d’un détartrage en profondeur ?",
-    seoTitle: "Détartrage en profondeur : gencives qui saignent, quand le faire",
+    seoTitle: "Détartrage en profondeur : gencives qui saignent | DABIA",
     description:
       "Signes d’alerte, différence entre détartrage simple et surfaçage radiculaire, habitudes d’hygiène qui changent tout.",
     date: "2025-08-06",
