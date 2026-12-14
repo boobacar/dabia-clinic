@@ -2604,7 +2604,7 @@ export const POSTS = [
     slug: "blanchiment-maison-risques-dents-senegal",
     title:
       "Bicarbonate, citron, charbon végétal : les dangers du blanchiment maison",
-    seoTitle: "Bicarbonate, citron, charbon : dangers pour les dents | DABIA",
+    seoTitle: "Bicarbonate et citron sur les dents : quels dangers ? | DABIA",
     description:
       "Bicarbonate de soude et citron, charbon végétal, poudre de brique : ce que ces recettes font vraiment à l'émail et comment éclaircir sans abîmer vos dents.",
     date: "2025-10-08",
@@ -3053,7 +3053,7 @@ export const POSTS = [
   {
     slug: "detartrage-vs-airflow-difference-prophylaxie-dakar",
     title: "AirFlow dentaire : taches, plaque, tartre et détartrage",
-      seoTitle: "AirFlow dentaire à Dakar : taches, plaque, tartre et prix | DABIA",
+    seoTitle: "AirFlow dentaire ou détartrage : quelle différence ? | DABIA",
     description:
       "AirFlow dentaire à Dakar : déroulement de la séance, devis après examen, différence avec le détartrage classique et quand associer les deux soins.",
     date: "2025-07-19",

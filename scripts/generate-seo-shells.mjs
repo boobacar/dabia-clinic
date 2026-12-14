@@ -375,7 +375,7 @@ const STATIC_OVERRIDES = {
     ],
   },
   "/cabinet-dentaire-plateau": {
-    title: "Dentiste au Plateau, Dakar : consultation et urgences | DABIA",
+    title: "Dentiste près du Plateau, Dakar : urgences et RDV rapide | DABIA",
     description:
       "Dentiste proche du Plateau de Dakar (Liberté 6, Sicap Foire) : consultation, urgence, implants, orthodontie, esthétique. Créneaux adaptés aux professionnels. RDV en ligne.",
     h1: "Votre dentiste près du Plateau",
@@ -397,7 +397,7 @@ const STATIC_OVERRIDES = {
     ],
   },
   "/infos/post-visite": {
-    title: "Après une extraction dentaire ou une opération : conseils | DABIA",
+    title: "Après une extraction dentaire : que faire, que manger ? | DABIA",
     description:
       "Que faire après une extraction de dent de sagesse, une chirurgie ou une opération dentaire : compresses, glace, alimentation, hygiène. Recommandations de la Clinique DABIA (Dakar).",
     h1: "Conseils après visite (Post-opération)",
