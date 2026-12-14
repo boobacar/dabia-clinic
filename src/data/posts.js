@@ -2368,7 +2368,11 @@ export const POSTS = [
 
   {
     slug: "dentiste-expatries-dakar-urgences-assurances",
+    // Boucle GSC 14/12/2026 : 425 imp / 0 clic, pos 7,2, « dentiste dakar » 397 imp pos 7,1.
+    // Le title faisait 63 car. sans marque et reléguait « expatriés » après la tête : la phrase
+    // qui classe reste en tête, le suffixe de marque tient dans 60 car. (H1 inchangé).
     title: "Dentiste à Dakar pour expatriés : urgences, devis et assurances",
+    seoTitle: "Dentiste à Dakar pour expatriés : urgences et devis | DABIA",
     description:
       "Consultation pour expatriés et voyageurs à Dakar, devis pour assurances internationales, urgences dentaires et soins esthétiques.",
     date: "2026-01-09",
